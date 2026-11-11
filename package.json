@@ -1,0 +1,8 @@
+{
+  "name": "rahul-cloudops-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first CloudOps learning platform",
+  "author": "Rahul Singh Kushwaha (rahulsinghkushwaha232)",
+  "scripts": {}
+}

@@ -1,0 +1,62 @@
+# CloudOps Platform: Build Plan
+
+## Goal
+
+Build an original, resume-ready operations demo by Rahul Singh Kushwaha (`rahulsinghkushwaha232`). The project will provide a small HTTP service and a repeatable delivery/operations workflow. The default experience will run on a developer machine without AWS. AWS architecture and deployment steps will be documented for learning, but this project plan does not include applying infrastructure or deploying to AWS.
+
+## Target structure
+
+```text
+.
+├── .github/workflows/ci.yml        # automated checks and container build
+├── monitoring/
+│   ├── prometheus.yml               # local scrape configuration
+│   ├── alerts.yml                   # service availability/resource alerts
+│   └── README.md                    # dashboards and operations guide
+├── terraform/
+│   ├── main.tf                      # optional AWS example, documentation only
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── versions.tf
+├── tests/                           # route and health behavior tests
+├── scripts/                         # local helper scripts
+├── .dockerignore
+├── .env.example                     # safe local defaults, no credentials
+├── .gitignore
+├── ANALYSIS.md                      # reference study notes
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── PLAN.md
+├── README.md
+├── compose.yaml                     # application and local observability services
+├── package.json / package-lock.json
+└── server.js                        # original HTTP service
+```
+
+## Feature list
+
+1. **HTTP service:** a simple home response, readiness/health endpoint, build/version metadata, and metrics endpoint.
+2. **Automated checks:** focused tests, syntax/lint checks, and dependency audit through npm scripts.
+3. **Container image:** reproducible Docker build with a small runtime image and non-root execution.
+4. **Local platform:** Docker Compose starts the application and supporting observability services; Make targets wrap common commands.
+5. **Observability:** Prometheus scrapes service and host/container signals where available; Grafana provides a local dashboard; application logs remain accessible through container output. Add actionable alert examples and a runbook.
+6. **Continuous integration:** GitHub Actions validates changes and builds the image on pull requests and branch updates. Publishing an image can be an optional later extension; no AWS credentials or deployment job are required.
+7. **Infrastructure learning:** Terraform files and documentation describe a possible AWS deployment and its monitoring components. The AWS path is explicitly documentation-only and must not be applied as part of this project.
+8. **Project hygiene:** MIT license, safe environment template, ignore rules for secrets/state/build output, and concise operator documentation.
+
+## Build order
+
+1. Scaffold repository, record decisions, set ownership/license, and establish ignore/environment conventions.
+2. Implement the HTTP service, configuration defaults, and endpoint tests.
+3. Add npm scripts for start, test, lint, and audit; make the local development loop clear.
+4. Containerize the service and add a Compose definition with health-aware startup.
+5. Add Prometheus scrape/alert configuration and a Grafana dashboard; document local logs and troubleshooting.
+6. Add helper scripts and Make targets for startup, shutdown, checks, and image builds.
+7. Add CI checks and container build; keep AWS credentials and deployment out of the automated workflow.
+8. Write the README and monitoring runbook, then review the project from a clean local setup.
+9. Add Terraform examples and AWS cost/security notes as documentation for a future, separately authorized exercise; do not run `terraform apply`.
+
+## Progress log
+
+- 2026-11-11: Read `ANALYSIS.md`; created this local-first build plan and initial repository scaffold. No application implementation or cloud deployment has been performed.

@@ -1,0 +1,25 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node and test output
+node_modules/
+coverage/
+npm-debug.log*
+
+# Terraform local data and plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
