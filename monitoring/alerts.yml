@@ -1,1 +1,20 @@
-# Alert rules will be added with the metrics and dashboard implementation.
+groups:
+  - name: cloudops-service
+    rules:
+      - alert: CloudOpsServiceUnavailable
+        expr: up{job="cloudops-service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: CloudOps service metrics endpoint is unavailable
+          description: Prometheus has not been able to scrape the service for one minute.
+
+      - alert: CloudOpsRequestLatencyElevated
+        expr: histogram_quantile(0.95, sum by (le) (rate(cloudops_http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: CloudOps service p95 latency is elevated
+          description: The five-minute p95 response time has exceeded 500 milliseconds.

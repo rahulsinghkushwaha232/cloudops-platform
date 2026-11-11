@@ -1,8 +1,21 @@
 {
   "name": "rahul-cloudops-platform",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Local-first CloudOps learning platform",
   "author": "Rahul Singh Kushwaha (rahulsinghkushwaha232)",
-  "scripts": {}
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "lint": "node --check server.js && node --check src/app.js && node --check src/config.js && node --check src/logger.js && node --check tests/app.test.js",
+    "audit": "npm audit --omit=dev --audit-level=high"
+  },
+  "dependencies": {
+    "@prometheus-io/client": "^0.16.1",
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

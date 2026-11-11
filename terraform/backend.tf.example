@@ -1,0 +1,11 @@
+# Optional shared-state example. Copy to backend.tf only after creating a private
+# state bucket with versioning and locking enabled; this project never provisions it.
+# terraform {
+#   backend "s3" {
+#     bucket       = "replace-with-your-private-state-bucket"
+#     key          = "cloudops-platform/terraform.tfstate"
+#     region       = "ap-south-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }

@@ -1,16 +1,16 @@
 .PHONY: up down test lint build
 
 up:
-	@echo "Compose startup will be added during implementation."
+	docker compose up -d --build
 
 down:
-	@echo "Compose shutdown will be added during implementation."
+	docker compose down
 
 test:
-	@echo "Test command will be added during implementation."
+	npm test
 
 lint:
-	@echo "Lint command will be added during implementation."
+	npm run lint
 
 build:
-	@echo "Container build command will be added during implementation."
+	docker compose build
