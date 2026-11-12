@@ -30,10 +30,13 @@ npm ci
 make test
 make lint
 make build
+make smoke-test
 make down
 ```
 
 `make down` stops and removes the Compose containers and network while keeping named data volumes. The application emits structured JSON logs to stdout; inspect them with `docker compose logs -f app`. Request errors include a request ID, and the same ID appears in the response header and log record.
+
+`make smoke-test` builds and starts the local stack, checks the home, health, readiness, version, and metrics endpoints, and waits for Prometheus to report the service scrape as healthy. The stack stays available for inspection; run `make down` when finished.
 
 ## Local Kubernetes
 
@@ -65,4 +68,5 @@ The service validates `PORT`, `APP_VERSION`, and `LOG_LEVEL` at startup. Request
 - [ANALYSIS.md](ANALYSIS.md) summarizes the reference study.
 - [PLAN.md](PLAN.md) tracks the intended feature set and build progress.
 - [monitoring/README.md](monitoring/README.md) explains the local dashboard, alerts, and troubleshooting.
+- GitHub Actions checks pull requests and `main`, publishes SHA and `latest` image tags to GHCR on `main` using the workflow-scoped `GITHUB_TOKEN`, and runs Trivy and Checkov scans. The Terraform workflow uses backend-free validation. None of these workflows deploys to AWS.
 - Terraform examples are for a future learning phase. This local workflow does not apply Terraform or access AWS.

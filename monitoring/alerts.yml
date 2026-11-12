@@ -1,14 +1,27 @@
 groups:
   - name: cloudops-service
     rules:
-      - alert: CloudOpsServiceUnavailable
+      - alert: CloudOpsServiceInstanceDown
         expr: up{job="cloudops-service"} == 0
         for: 1m
         labels:
           severity: critical
         annotations:
-          summary: CloudOps service metrics endpoint is unavailable
-          description: Prometheus has not been able to scrape the service for one minute.
+          summary: CloudOps application instance is unavailable
+          description: Prometheus could not scrape the service metrics endpoint for one minute.
+
+      - alert: CloudOpsHttpErrorRateHigh
+        expr: |
+          sum(rate(cloudops_http_requests_total{status_code=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(cloudops_http_requests_total[5m])), 0.001)
+          > 0.05
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: CloudOps service is returning too many server errors
+          description: More than five percent of requests returned a 5xx status over the recent window.
 
       - alert: CloudOpsRequestLatencyElevated
         expr: histogram_quantile(0.95, sum by (le) (rate(cloudops_http_request_duration_seconds_bucket[5m]))) > 0.5
@@ -18,3 +31,12 @@ groups:
         annotations:
           summary: CloudOps service p95 latency is elevated
           description: The five-minute p95 response time has exceeded 500 milliseconds.
+
+      - alert: CloudOpsPodRestarting
+        expr: increase(kube_pod_container_status_restarts_total{namespace="cloudops"}[10m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: A CloudOps pod has restarted
+          description: A CloudOps workload container restarted in the last ten minutes; kube-state-metrics must be scraped for this rule to have data.

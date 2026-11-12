@@ -15,8 +15,12 @@ Grafana provisions the Prometheus data source and a CloudOps service dashboard a
 - `cloudops_http_requests_total` counts completed requests by method, route, and response code.
 - `cloudops_http_request_duration_seconds` records response duration for latency percentiles.
 - Process and Node.js runtime measurements are exported by the Prometheus Node client.
-- `CloudOpsServiceUnavailable` fires when the scrape target stays down for one minute.
+- `CloudOpsServiceInstanceDown` fires when the scrape target stays down for one minute.
+- `CloudOpsHttpErrorRateHigh` fires when server errors exceed five percent of requests for three minutes.
 - `CloudOpsRequestLatencyElevated` fires when p95 latency is above 500 ms for five minutes.
+- `CloudOpsPodRestarting` uses kube-state-metrics and becomes active when that Kubernetes metric source is connected to Prometheus.
+
+The Compose stack scrapes the application target, so service availability, error rate, and latency rules work locally. The pod restart rule requires kube-state-metrics in the Kubernetes cluster and a matching Prometheus scrape configuration; the default Compose stack does not connect to a Kubernetes API.
 
 Application logs are JSON lines on stdout/stderr and can be inspected with `docker compose logs -f app`. Each request has a generated request ID returned in `x-request-id` and included in its log record.
 

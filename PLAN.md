@@ -8,7 +8,11 @@ Build an original, resume-ready operations demo by Rahul Singh Kushwaha (`rahuls
 
 ```text
 .
-├── .github/workflows/ci.yml        # automated checks and container build
+├── .github/workflows/
+│   ├── ci.yml                       # lint, tests, dependency audit and image build
+│   ├── publish-image.yml            # GHCR publish on main; no cloud deployment
+│   ├── security.yml                 # Trivy image and Checkov Terraform scans
+│   └── terraform-validate.yml       # backend-free PR/push validation
 ├── monitoring/
 │   ├── prometheus.yml               # local scrape configuration
 │   ├── alerts.yml                   # service availability/resource alerts
@@ -39,8 +43,8 @@ Build an original, resume-ready operations demo by Rahul Singh Kushwaha (`rahuls
 2. **Automated checks:** focused tests, syntax/lint checks, and dependency audit through npm scripts.
 3. **Container image:** reproducible Docker build with a small runtime image and non-root execution.
 4. **Local platform:** Docker Compose starts the application and supporting observability services; Make targets wrap common commands.
-5. **Observability:** Prometheus scrapes service and host/container signals where available; Grafana provides a local dashboard; application logs remain accessible through container output. Add actionable alert examples and a runbook.
-6. **Continuous integration:** GitHub Actions validates changes and builds the image on pull requests and branch updates. Publishing an image can be an optional later extension; no AWS credentials or deployment job are required.
+5. **Observability:** Prometheus scrapes request metrics; Grafana shows throughput, latency, errors, and runtime measurements. Alert rules cover service availability, server error rate, latency, and Kubernetes pod restarts when kube-state-metrics is connected.
+6. **Continuous integration and delivery:** pinned GitHub Actions validate pull requests and main updates, build the image, scan IaC and containers, and publish SHA/latest images to GHCR on main. There is no AWS deployment job or cloud credential requirement.
 7. **Infrastructure learning:** modular Terraform describes the reference-style AWS host, restricted SSH access, CloudWatch logging/metrics and CPU alert. A backend example is provided for future shared state. The AWS path is documentation-only and must not be applied as part of this project.
 8. **Project hygiene:** MIT license, safe environment template, ignore rules for secrets/state/build output, and concise operator documentation.
 
@@ -61,3 +65,4 @@ Build an original, resume-ready operations demo by Rahul Singh Kushwaha (`rahuls
 - 2026-11-11: Read `ANALYSIS.md`; created this local-first build plan and initial repository scaffold. No application implementation or cloud deployment has been performed.
 - 2026-11-11: Implemented the HTTP service, validated environment configuration, structured request logs, Prometheus metrics, Node test coverage, multi-stage image, and local Compose services. Five tests, lint, dependency audit, Compose build/start, and `/health` and `/ready` checks passed.
 - 2026-11-11: Added namespace-scoped Kubernetes manifests, a kind helper, and modular AWS Terraform examples. `terraform init -backend=false`, `terraform fmt`, `terraform validate`, and Kubernetes client dry-run passed. Two pods became Ready in the existing local kind cluster and the in-pod health request returned HTTP 200. No cloud actions were run; HPA CPU metrics remain unavailable until a metrics API is installed in the kind cluster.
+- 2026-11-12: Added SHA-pinned CI, GHCR publishing, Trivy, Checkov, and backend-free Terraform validation workflows. Added service error-rate and Kubernetes restart alerts, dashboard panels, and a smoke test wired to `make smoke-test`. Workflow/monitoring YAML and dashboard JSON parsed successfully, Prometheus accepted its config and four alert rules, all five unit tests passed, and the smoke test confirmed the service endpoints and a healthy Prometheus target. No workflow was triggered and no image was published.

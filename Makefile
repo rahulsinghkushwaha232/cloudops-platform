@@ -1,4 +1,4 @@
-.PHONY: up down test lint build
+.PHONY: up down test lint build smoke-test
 
 up:
 	docker compose up -d --build
@@ -14,3 +14,6 @@ lint:
 
 build:
 	docker compose build
+
+smoke-test:
+	npm run smoke-test
