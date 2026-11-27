@@ -39,6 +39,7 @@ resource "aws_iam_instance_profile" "host" {
 }
 
 resource "aws_instance" "service" {
+  #checkov:skip=CKV_AWS_88:Single-host demo in default VPC uses a public IP directly without an ALB.
   ami                         = var.ami_id
   instance_type               = var.instance_type
   key_name                    = var.key_name
@@ -46,6 +47,18 @@ resource "aws_instance" "service" {
   vpc_security_group_ids      = [var.security_group_id]
   iam_instance_profile        = aws_iam_instance_profile.host.name
   associate_public_ip_address = true
+  ebs_optimized               = true
+  monitoring                  = true
+
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
+  }
+
+  root_block_device {
+    encrypted = true
+  }
 
   user_data = templatefile("${path.module}/bootstrap.sh.tftpl", {
     log_group_name = var.log_group_name

@@ -1,5 +1,11 @@
 # CloudOps Platform
 
+[![Application CI](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/ci.yml)
+[![Publish Service Image](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/publish-image.yml/badge.svg)](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/publish-image.yml)
+[![Supply Chain Checks](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/security.yml/badge.svg)](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/security.yml)
+[![Terraform Validation](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/terraform-validate.yml/badge.svg)](https://github.com/rahulsinghkushwaha232/cloudops-platform/actions/workflows/terraform-validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A local-first DevOps learning project by Rahul Singh Kushwaha. It packages a small Node.js HTTP service, runs it with Docker Compose, measures it with Prometheus and Grafana, and demonstrates CI, container publishing, security scanning, Kubernetes manifests, and optional AWS infrastructure examples. AWS deployment is documented only; this repository does not automatically deploy to EC2.
 
 ## Features
